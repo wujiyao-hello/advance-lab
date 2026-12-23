@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: advance-lab
+  ai:
+    openai:
+      api-key: sk-01023dac4cfb4b7c8052ba8d1d35ceb1
+      base-url: https://api.deepseek.com
+      chat:
+        model: deepseek-v4-pro
+        temperature: 0.7
