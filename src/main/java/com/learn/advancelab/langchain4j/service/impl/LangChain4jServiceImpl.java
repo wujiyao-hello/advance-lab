@@ -13,13 +13,13 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class LangChain4jServiceImpl implements LangChain4jService {
 
-    private final OpenAiChatModel qwenChatModel;
+    private final OpenAiChatModel openAiChatModel;
 
     @Resource
     private DeepseekModelProperties deepseekModelProperties;
 
     public LangChain4jServiceImpl(@Qualifier("qwenChatModel") OpenAiChatModel qwenChatModel) {
-        this.qwenChatModel = qwenChatModel;
+        this.openAiChatModel = qwenChatModel;
     }
 
     public String hello(String message) {
@@ -36,7 +36,7 @@ public class LangChain4jServiceImpl implements LangChain4jService {
     @Override
     public String springbootChat(String message) {
         // langchain4j：通过业务空间 compatible-mode（OpenAI 协议）调用千问
-        return qwenChatModel.chat(message);
+        return openAiChatModel.chat(message);
     }
 
 }

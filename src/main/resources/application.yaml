@@ -36,7 +36,7 @@ langchain:
 
   qwen:
     chat-model:
-      api-key: sk-ws-H.XXMXXDX.fNFl.FEYCIQCQUOj4uVWgV9NBX8njgcPnFrlYiQEzP6njMlnB9ih2ygIhAJWiUmdO72D6RDjjWc_Ft-MBH6IxtopkA3imTY9ouuM_
+      api-key: sk-ws-H.XMXXDX.fNFl.MEYCIQCQUOj4uVWgV9NBX8njgcPnFrlYiQEzP6njMlnB9ih2ygIhAJWiUmdO72D6RDjjWc_Ft-MBH6IxtopkA3imTY9ouuM_
       # 业务空间专属端点仅提供 compatible-mode（OpenAI 协议），故配 OpenAiChatModel；代码见 Langchain4jModelConfig
       base-url: https://ws-b43lk05oz3ttwdln.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
       model-name: qwen4-max

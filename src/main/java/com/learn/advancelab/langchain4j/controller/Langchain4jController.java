@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * 普通方式调用Ai
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/langchain4j")
