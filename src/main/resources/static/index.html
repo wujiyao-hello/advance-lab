@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🐳</span>
+                <span class="logo-text">DeepSeek</span>
+            </div>
+        </div>
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> 新建对话
+        </button>
+        <div class="sidebar-footer">
+            <div class="user-item">
+                <span class="avatar">U</span>
+                <span class="user-name">本地用户</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 主聊天区 -->
+    <main class="main">
+        <header class="main-header">
+            <span class="main-title">AI 助手</span>
+            <span class="model-badge">deepseek-v4-pro</span>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+            <div class="welcome" id="welcome">
+                <div class="welcome-logo">🐳</div>
+                <h1>你好，我是 AI 助手</h1>
+                <p>有什么我可以帮你的吗？</p>
+            </div>
+            <div class="messages" id="messages"></div>
+        </section>
+
+        <footer class="input-area">
+            <div class="input-box">
+                <textarea id="messageInput" rows="1" placeholder="给 AI 发送消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+                <button class="send-btn" id="sendBtn" title="发送">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-tip">AI 生成内容仅供参考</div>
+        </footer>
+    </main>
+</div>
+<script src="js/chat.js"></script>
+</body>
+</html>

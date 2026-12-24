@@ -1,13 +1,42 @@
 server:
   port: 8080
 
+## spring AI config
 spring:
   application:
     name: advance-lab
+  # 排除 langchain4j 的自动配置，避免它与 Spring AI 抢注同名 Bean 'openAiChatModel'
+  # langchain4j 的模型改为在 Langchain4jModelConfig 中手动定义（Bean 名：langchain4jChatModel）
+  autoconfigure:
+    exclude:
+      - dev.langchain4j.openai.spring.OpenAiAutoConfiguration
+      # compatible-mode 端点走 OpenAI 协议，用 OpenAiChatModel 调用 qwen；
+      # 排除 dashscope 自动配置的 QwenChatModel（原生协议），避免与 langchain4jChatModel 抢注 ChatModel 类型
+      - dev.langchain4j.community.dashscope.spring.DashScopeAutoConfiguration
   ai:
     openai:
-      api-key: sk-01023dac4cfb4b7c8052ba8d1d35ceb1
+      api-key: sk-01023dac4cfb4b7c8052ba8d1d35ceb2
       base-url: https://api.deepseek.com
       chat:
         model: deepseek-v4-pro
         temperature: 0.7
+
+# langchain4j config
+langchain:
+  deepseek:
+    chat-model:
+      api-key: sk-01023dac4cfb4b7c8052ba8d1d35ceb2
+      base-url: https://api.deepseek.com
+      model-name: deepseek-flash
+      temperature: 0.7
+      max-tokens: 1024
+      reasoning-effort: none
+      log-requests: true
+      log-responses: true
+
+  qwen:
+    chat-model:
+      api-key: sk-ws-H.XXMXXDX.fNFl.FEYCIQCQUOj4uVWgV9NBX8njgcPnFrlYiQEzP6njMlnB9ih2ygIhAJWiUmdO72D6RDjjWc_Ft-MBH6IxtopkA3imTY9ouuM_
+      # 业务空间专属端点仅提供 compatible-mode（OpenAI 协议），故配 OpenAiChatModel；代码见 Langchain4jModelConfig
+      base-url: https://ws-b43lk05oz3ttwdln.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+      model-name: qwen4-max
